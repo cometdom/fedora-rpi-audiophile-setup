@@ -47,6 +47,25 @@ _tuning_already_applied() {
         | grep -q .
 }
 
+_diretta_player_installed() {
+    [[ -f /etc/systemd/system/diretta-renderer.service || -f /etc/systemd/system/slim2diretta.service ]]
+}
+
+# The isolation only makes sense on a host that runs a Diretta player; on any
+# other one it squeezes every process onto the housekeeping core (USB dropouts
+# reported on x86 and Raspberry Pi 4). Default N only when the unattended
+# answers rule out both players and none is already installed.
+_tuning_default_answer() {
+    if ! _diretta_player_installed \
+        && [[ "${UNATTENDED:-0}" -eq 1 ]] \
+        && [[ "$(unattended_answer DRUP_INSTALL)" == [Nn]* ]] \
+        && [[ "$(unattended_answer S2D_INSTALL)" == [Nn]* ]]; then
+        echo N
+    else
+        echo Y
+    fi
+}
+
 _tuning_check_internet() {
     if command -v curl >/dev/null 2>&1 \
         && curl -fsS -m 5 -o /dev/null https://raw.githubusercontent.com 2>/dev/null; then
@@ -78,6 +97,14 @@ _tuning_download() {
     chmod +x "${dest}"
     echo "${dest}"
 }
+
+if ! ask_yes_no "Apply CPU isolation tuning? (only useful on a host that runs a Diretta player: DRUP or slim2Diretta)" "$(_tuning_default_answer)" TUNER_APPLY; then
+    log_info "DRUP tuner skipped: no CPU isolation applied."
+    if _tuning_already_applied; then
+        log_info "A previous tuning is still in place. To remove it: sudo <tuner script> revert, then reboot."
+    fi
+    return 0 2>/dev/null || exit 0
+fi
 
 if _tuning_already_applied; then
     log_info "DRUP tuner already applied to this host (cpu-performance-diretta*.service present)."
