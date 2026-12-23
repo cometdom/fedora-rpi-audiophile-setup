@@ -89,7 +89,7 @@ Sur votre **ordinateur principal** (pas le Pi). Contrairement à une installatio
 2. Choisissez l'architecture **aarch64** et téléchargez l'**image brute** (*Raw Image*, un fichier `.raw.xz`), pas l'ISO. Le nom ressemble à `Fedora-Server-44-*.aarch64.raw.xz`.
 3. Enregistrez-la sur votre ordinateur principal.
 
-> **Server ou Minimal ?** Les deux éditions aarch64 de Fedora 44 conviennent — l'assistant vérifie seulement que vous êtes sur Fedora **44**. L'image brute Server est le choix recommandé et le mieux documenté ; l'image « Minimal » aarch64, plus légère, est celle qu'a utilisée avec succès notre premier testeur sur Pi 5.
+> **Server ou Minimal ?** Les deux éditions aarch64 de Fedora 44 conviennent — l'assistant accepte Fedora **44** (testé) ou **45** (pas encore validé sur Pi 5). L'image brute Server est le choix recommandé et le mieux documenté ; l'image « Minimal » aarch64, plus légère, est celle qu'a utilisée avec succès notre premier testeur sur Pi 5.
 
 ## 4. Écrire Fedora sur la carte SD
 

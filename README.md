@@ -29,7 +29,7 @@ After a single reboot, your audio host is fully tuned and ready.
 
 ## Requirements
 
-- **Fedora 44 Server (ARM64)** on a **Raspberry Pi 5** (4 GB or 8 GB). The Pi 5 is the recommended target — its 4-core Cortex-A76 leaves enough headroom for one system core plus three isolated audio cores (`isolcpus=1-3`).
+- **Fedora 44 Server (ARM64)** (Fedora 45 is accepted by the wizard but not yet validated on the Pi 5) on a **Raspberry Pi 5** (4 GB or 8 GB). The Pi 5 is the recommended target — its 4-core Cortex-A76 leaves enough headroom for one system core plus three isolated audio cores (`isolcpus=1-3`).
 - Root access
 - Internet connection (to fetch the kernel COPR and dependencies)
 - A handful of host packages installed before running the wizard:
@@ -60,7 +60,7 @@ The wizard opens with an **interactive numbered menu** :
 What do you want to do?
 
    1) Full install              all modules in order (recommended)
-   2) 00 preflight            — verify Fedora 44 / aarch64 / IPv6
+   2) 00 preflight            — verify Fedora 44 or 45 / aarch64 / IPv6
    3) 01 kernel-rt            — install the PREEMPT_RT kernel...
    ...
   18) 99 finalize             — sanity check + offer reboot

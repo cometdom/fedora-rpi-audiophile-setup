@@ -87,7 +87,7 @@ On your **main computer** (not the Pi). Unlike an x86 install, you don't use an 
 2. Choose the **aarch64** architecture and download the **Raw Image** (a `.raw.xz` file), not the ISO. The name looks like `Fedora-Server-44-*.aarch64.raw.xz`.
 3. Save it on your main computer.
 
-> **Server or Minimal?** Either Fedora 44 aarch64 edition works — the wizard only checks that you're on Fedora **44**. The Server raw image is the recommended, best-documented choice; the lighter "Minimal" aarch64 image is what our early Pi 5 tester used successfully.
+> **Server or Minimal?** Either Fedora 44 aarch64 edition works — the wizard accepts Fedora **44** (tested) or **45** (not yet validated on the Pi 5). The Server raw image is the recommended, best-documented choice; the lighter "Minimal" aarch64 image is what our early Pi 5 tester used successfully.
 
 ## 4. Write Fedora to the SD card
 

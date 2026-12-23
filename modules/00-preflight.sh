@@ -4,7 +4,7 @@
 # tools the wizard depends on at runtime.
 #
 # Order:
-#   1. Distribution is Fedora 44            (blocking)
+#   1. Distribution is Fedora 44 or 45      (blocking)
 #   2. Architecture is aarch64              (blocking — Raspberry Pi 5 expected)
 #   3. Install missing wizard prerequisites (curl, grubby, tar,
 #      dnf-plugins-core) — safety net so the user can forget the documented
@@ -22,6 +22,9 @@
 #     functional but Pi 5 hardware support was less mature; the confirmed
 #     working stack (Dave, 2026-06-05) is Fedora 44 only. This can be
 #     relaxed later if/when an early tester validates 43 on Pi 5.
+#   - Fedora 45 accepted since the x86_64 sibling validated it on real
+#     hardware and @kernel-vanilla/stable ships kernel-rt for fedora-45-aarch64.
+#     NOT yet validated on a Raspberry Pi 5: Fedora 44 remains the tested stack.
 #   - Device-model log line: if /sys/firmware/devicetree/base/model is
 #     readable, the detected model (e.g. "Raspberry Pi 5 Model B Rev 1.0")
 #     is printed for support/debugging. Non-blocking — anything aarch64
@@ -47,13 +50,13 @@ _preflight_check_os() {
     # shellcheck disable=SC1091
     source /etc/os-release
     if [[ "${ID:-}" != "fedora" ]]; then
-        log_error "Unsupported distribution: ${ID:-unknown}. This wizard targets Fedora 44 (ARM64) only."
+        log_error "Unsupported distribution: ${ID:-unknown}. This wizard targets Fedora 44 or 45 (ARM64) only."
         exit 1
     fi
     case "${VERSION_ID:-}" in
-        44) ;;
+        44|45) ;;
         *)
-            log_error "Unsupported Fedora release: ${VERSION_ID:-unknown}. This wizard targets Fedora 44 (ARM64) only."
+            log_error "Unsupported Fedora release: ${VERSION_ID:-unknown}. This wizard targets Fedora 44 or 45 (ARM64) only."
             exit 1
             ;;
     esac
