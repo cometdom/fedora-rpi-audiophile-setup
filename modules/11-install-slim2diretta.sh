@@ -149,7 +149,7 @@ fi
 # via nmcli — same root cause as DRUP install.sh).
 # Persist the Diretta NIC MTU via a universal systemd-udevd .link drop-in
 # (works under NetworkManager AND systemd-networkd).
-ensure_diretta_mtu_link "$_s2d_diretta_iface"
+ensure_diretta_mtu_link "$_s2d_diretta_iface" keep
 
 ensure_diretta_nm_connection "$_s2d_diretta_iface"
 
@@ -214,6 +214,10 @@ if [[ "$_s2d_run_install" -eq 1 ]]; then
     fi
 
     log_warn "About to run slim2Diretta ./install.sh --full as user '${_s2d_user}'."
+    _mtu_now=$(diretta_current_mtu || true)
+    if [[ -n "$_mtu_now" ]]; then
+        log_warn "The Diretta MTU is already set to ${_mtu_now} (shared by all Diretta applications). If the installer asks for a jumbo-frame MTU, enter the same value."
+    fi
     log_warn "Answer its interactive prompts (codec selection menu, etc.)."
     # Same upstream firewall caveat as DRUP — if firewalld is off, the
     # install.sh network-config step aborts on a Y to the firewall prompt.

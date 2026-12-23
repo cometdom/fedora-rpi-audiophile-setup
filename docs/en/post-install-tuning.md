@@ -17,8 +17,9 @@ The modules in `modules/` are numbered (`00-` through `99-`) and executed in tha
 | 04 | tmpfs-disk | Make journald volatile, optionally move `/var/log` and `/var/tmp` to tmpfs | Done |
 | 05 | services-cleanup | Disable bluetooth/cups/avahi/etc.; optionally disable firewalld and SELinux | Done |
 | 06 | cpu-states | governor=performance, disable turbo/boost, disable deep c-states (systemd oneshot) | Done |
-| 07 | sysctl-network | Bump global socket buffers (`rmem_max` / `wmem_max` / backlog). MTU + ethtool live in 10/11. | Done |
+| 07 | sysctl-network | Bump global socket buffers (`rmem_max` / `wmem_max` / backlog). MTU + ethtool live in 09-diretta-network. | Done |
 | 08 | tuned-profile | Install tuned, apply the `latency-performance` profile | Done |
+| 09 | diretta-network | The Diretta NIC's stable name and the **one MTU** (jumbo frames) shared by DRUP and slim2Diretta | Done |
 | 09 | swap-disable | `swapoff -a` + `vm.swappiness=0` + comment swap out of `/etc/fstab` | Done |
 | 10 | install-drup | Install DirettaRendererUPnP via its own `install.sh`, wire up `/etc/default/diretta-renderer` | Done |
 | 11 | install-slim2diretta | Install slim2Diretta via its own `install.sh`, wire up `/etc/default/slim2diretta` | Done |
@@ -120,6 +121,10 @@ Strictly host-wide socket-buffer knobs, written to `/etc/sysctl.d/99-audiophile-
 ### 08 — tuned-profile
 
 Installs `tuned` if absent, enables it, and applies the built-in `latency-performance` profile. tuned is a conservative baseline; modules 06 and 07 layer their explicit values on top via systemd units that run after `multi-user.target`, so our values win on any overlap. Idempotent: skips the `tuned-adm profile` call when the target profile is already active.
+
+### 09 — diretta-network
+
+The MTU is a property of the physical link between this host and the Diretta target, so **DirettaRendererUPnP and slim2Diretta use the same value, set once**. This module asks which NIC faces the Diretta target (no question with a single NIC) and which MTU (1500, 9014, 16128 or any value from 1400 to 16128), then writes the canonical `/etc/systemd/network/10-diretta.link` (stable name `eth-diretta`, MTU, offloads off) and, under NetworkManager, a minimal profile that brings the link up. Modules 10 and 11 reuse an MTU that is already set **without asking again**; if none is set yet, the first of them sets it. To change it later: `sudo ./setup.sh --only diretta-network`. The new value is applied by systemd-udevd at the next boot, and the Diretta target must use the same one. DRUP's and slim2Diretta's own `install.sh` still ask for a jumbo MTU; the wizard prints the shared value just before so you can give the same answer. Unattended keys: `UA_DIRETTA_NET`, `UA_DIRETTA_NIC_PICK`, `UA_DIRETTA_MTU` (1–3, 4 = other with `UA_DIRETTA_MTU_VALUE`, or directly a value), `UA_MTU_RECONFIGURE`.
 
 ### 09 — swap-disable
 
